@@ -1,0 +1,47 @@
+{
+  "name": "マスク相送り(3ループ相): カタビラ常勝+YUNAGI復元+エヴォルによる周期末X復帰",
+  "deck": ["L", "W", "L", "W", "L", "W", "L"],
+  "roles": [
+    {"name": "B_halt", "side": "B", "base": 0, "fixed_zero": true, "protected": true, "tapped": true},
+    {"name": "B_2", "side": "B", "base": 0, "fixed_zero": true, "protected": true, "tapped": true},
+    {"name": "B_3", "side": "B", "base": 0, "fixed_zero": true, "protected": true, "tapped": true},
+    {"name": "B_4", "side": "B", "base": 0, "fixed_zero": true, "protected": true, "tapped": true},
+    {"name": "B_x", "side": "B", "base": 0, "fixed_zero": true, "protected": true, "tapped": true},
+    {"name": "K_halt", "side": "A", "base": 2500, "protected": true, "target": "B_halt", "on_win_card": 4000, "on_battle": -4000, "saint": true},
+    {"name": "K_2", "side": "A", "base": -3500, "per_tap": 1000, "protected": true, "target": "B_2", "on_win_card": 4000, "on_battle": -4000, "untap_on_win": true, "saint": true, "attached": ["パワード・マスク"]},
+    {"name": "K_3", "side": "A", "base": -4500, "per_tap": 1000, "protected": true, "target": "B_3", "on_win_card": 4000, "on_battle": -4000, "untap_on_win": true, "saint": true, "attached": ["パワード・マスク"]},
+    {"name": "K_4", "side": "A", "base": -5500, "per_tap": 1000, "protected": true, "target": "B_4", "on_win_card": 4000, "on_battle": -4000, "untap_on_win": true, "saint": true, "attached": ["パワード・マスク"]},
+    {"name": "X", "side": "A", "base": -6500, "per_tap": 1000, "protected": true, "target": "B_x", "always_win": true, "untap_on_win": true, "attached": ["パワード・マスク"]}
+  ],
+  "effects": [
+    {"name": "ジャッジで上を下へ送る", "type": "judge", "source": {"file": "duema/turing/出口一本化の符号化.md", "line": 56}},
+    {"name": "パワード・マスク", "type": "power", "targets": ["K_2", "K_3", "K_4", "X"], "field": "per_tap", "value": 1000, "source": {"file": "duema/turing/公式テキスト-マスクとデスマーチ(穂).md", "line": 10}},
+    {"name": "ジャリ ＜デスマ.Star＞（K群バトル時 -4000）", "type": "power", "targets": ["K_halt", "K_2", "K_3", "K_4"], "field": "on_battle", "value": -4000, "source": {"file": "duema/turing/公式テキスト監査-O3O4(穂).md", "line": 18}},
+    {"name": "エヴォル・ドギラゴン（勝利時アンタップ）", "type": "untap", "targets": ["K_2", "K_3", "K_4", "X"], "field": "untap_on_win", "value": true, "source": {"file": "duema/turing/公式テキスト監査-O3O4(穂).md", "line": 10}},
+    {"name": "夜ふかしベアっちの W 加算", "type": "power", "targets": ["K_halt", "K_2", "K_3", "K_4"], "field": "on_win_card", "value": 4000, "source": {"file": "duema/turing/局所ジャッジと閾値の検討.md", "line": 16}},
+    {"name": "ダウンフォース・サーキュラー保護", "type": "protect", "targets": ["B_halt", "B_2", "B_3", "B_4", "B_x", "K_halt", "K_2", "K_3", "K_4", "X"], "field": "protected", "value": true, "source": {"file": "duema/turing/公式テキスト監査-O3O4(穂).md", "line": 123}},
+    {"name": "永遠の無による固定0", "type": "power", "targets": ["B_halt", "B_2", "B_3", "B_4", "B_x"], "field": "fixed_zero", "value": true, "source": {"file": "duema/turing/入口の単一中継と命令境界.md", "line": 1}},
+    {"name": "ノーブル・エンフォーサーと予言者マリエルの窓", "type": "window", "targets": ["K_halt", "K_2", "K_3", "K_4", "X"], "field": "window", "value": [2000, 3000], "source": {"file": "duema/turing/M-G-X全解決順の追跡.md", "line": 12}},
+    {"name": "ハチ公（攻撃時、自分の他のクリーチャーを一括アンタップ）", "type": "untap", "source": {"file": "duema/turing/M-G-X全解決順の追跡.md", "line": 9}},
+    {"name": "裏斬隠 カタビラ（1体選択・このターン常勝を X に付与。計算を1ターン内で完結させる前提で1回のみ使用）", "type": "battle", "targets": ["X"], "field": "always_win", "value": true, "source": {"file": "duema/turing/公式テキスト-常勝付与ほか(穂).md", "line": 33}},
+    {"name": "咎十字YUNAGI-10（周期末 X 攻撃時、A側全体に +4000 で K 群を復元）", "type": "power", "trigger": "cycle_end", "actor": "X", "targets": "all_allies", "value": 4000, "source": {"file": "duema/turing/公式テキスト-常勝付与ほか(穂).md", "line": 56}},
+    {"name": "ジャリ ＜デスマ.Star＞（周期末 B_x とのバトル時、X に -4000 で相殺）", "type": "power", "trigger": "cycle_end", "actor": "X", "targets": "self", "value": -4000, "source": {"file": "duema/turing/公式テキスト監査-O3O4(穂).md", "line": 18}}
+  ],
+  "program": {
+    "model": "phase",
+    "halt_role": "K_halt",
+    "reset_role": "X",
+    "restore": false,
+    "untap": "all",
+    "cases": [
+      {"cycles": 3, "self_counts": true},
+      {"cycles": 3, "self_counts": false},
+      {"deck": ["L", "L", "L", "L"], "cycles": 3, "self_counts": true},
+      {"deck": ["L", "W", "W", "L", "L", "W", "W", "W", "L"], "cycles": 2, "self_counts": true},
+      {"deck": ["W"], "cycles": 1, "self_counts": true, "expected": "HALT"},
+      {"deck": ["W"], "cycles": 1, "self_counts": false, "expected": "HALT"}
+    ]
+  },
+  "checks": ["openers", "cycle", "halt", "copies"],
+  "copy_exempt": ["W", "L"]
+}

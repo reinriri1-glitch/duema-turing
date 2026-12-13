@@ -1,0 +1,12 @@
+{
+  "name": "2相交互: 21枚転送ループ",
+  "deck": ["W", "L", "L", "L", "L", "W", "L", "W", "L", "W", "W", "L", "L", "L", "L", "W", "W", "W", "W", "W", "W"],
+  "roles": [],
+  "effects": [
+    {"name": "ジャッジで上を下へ送る", "type": "judge", "source": {"file": "duema/turing/出口一本化の符号化.md", "line": 56}},
+    {"name": "2相の盤面配線", "type": "window", "source": "未確認"}
+  ],
+  "program": {"encoding": "two_phase", "seed": 7, "samples": 400, "max_nodes": 7, "max_register": 4, "limit": 500, "deck_model": "transfer", "r0_range": 13, "r1_range": 6, "halt_marker": 7},
+  "checks": ["machine", "deck", "copies"],
+  "copy_exempt": ["W", "L"]
+}
