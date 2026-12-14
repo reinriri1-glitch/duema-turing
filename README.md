@@ -1,5 +1,7 @@
 # Duel Masters is Turing Complete Within a Single Turn
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25191436.svg)](https://doi.org/10.5281/zenodo.25191436)
+
 デュエル・マスターズが**1ターンの攻撃ステップ内の強制処理だけでチューリング完全になる**ことの構成・証明と、有限範囲の反例探索・収支検証コードです。
 
 作者：蘭刺りり
@@ -45,3 +47,7 @@ py verify_design.py designs/evolved_rows.json
 作者が書いた文章とプログラムは [CC0 1.0](LICENSE)（権利放棄）です。カード名・カードの文章・総合ルールなどは権利者のもので、対象外です。
 
 本リポジトリはファンコンテンツ・ポリシーに沿った非公式のファンコンテンツです。ウィザーズ社の認可/許諾は得ていません。題材の一部に、ウィザーズ・オブ・ザ・コースト社の財産を含んでいます。©Wizards of the Coast LLC.　詳しくは [NOTICE.md](NOTICE.md)。
+
+## 引用
+
+DOI: [10.5281/zenodo.25191436](https://doi.org/10.5281/zenodo.25191436)（全版を指す DOI。v1.0.0 だけを指すのは [10.5281/zenodo.25191437](https://doi.org/10.5281/zenodo.25191437)）

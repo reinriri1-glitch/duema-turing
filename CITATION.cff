@@ -7,6 +7,7 @@ version: "1.0.0"
 license: CC0-1.0
 authors:
   - alias: "蘭刺りり"
+doi: "10.5281/zenodo.25191436"
 repository-code: "https://github.com/reinriri1-glitch/duema-turing"
 keywords:
   - "Duel Masters"
