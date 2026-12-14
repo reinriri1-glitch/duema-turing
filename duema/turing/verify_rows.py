@@ -155,6 +155,19 @@ def decode(z):
     return powers[:2]
 
 
+def history_edges(program):
+    """転送網に頼らず、命令グラフから各枝の流入本数と枝番号を求める。"""
+    counts = [0] * len(program)
+    counts[0] = 1  # 初期入口が命令0の第0枝
+    numbers = {}
+    # 到達不能な命令も含め、同じ行き先の正枝とゼロ枝も別々に数える。
+    for pc, ins in enumerate(program):
+        for branch, dest in enumerate(ins[2:]):
+            numbers[pc, branch] = counts[dest]
+            counts[dest] += 1
+    return counts, numbers
+
+
 def run_case(net, tape, program, run):
     x, y = run["input"]
     offset = tape.index(tape.waiting[net.start])
@@ -200,16 +213,25 @@ def run_case(net, tape, program, run):
     wheel = Wheel(tape, 2**x*3**y+1, 1, offset)
     labels = {tape.index(row): pc for pc, head in net.labels.items()
               if (row := tape.waiting.get(head)) is not None}
-    pc, regs = 0, [x, y]
+    counts, numbers = history_edges(program)
+    pc, regs, history = 0, [x, y], 0
     cache = {}
     pos, size = 0, len(deck)
     for cycle in range(run["limit"]):
         if wheel.pos != (pos+offset) % size or wheel.regs != z:
             raise ValueError(f"{cycle}周期で山札かパワーが不一致")
         if wheel.pos in labels:
-            if pc != labels[wheel.pos] or regs != decode(z):
-                raise ValueError(f"{cycle}周期で命令または入力が不一致")
-            pc = machine_step(program[pc], regs)
+            require(f"{cycle}周期の命令", labels[wheel.pos], pc)
+            # 「循環山札の行と可逆転送」§4。2と3の指数だけでは履歴の破損を見逃す。
+            expected_n = 2**regs[0] * 3**regs[1] * 5**history
+            require(f"{cycle}周期、命令{pc}の境界の符号値", z[0]//2 - 1, expected_n)
+            require("命令境界のレジスタ", decode(z), regs)
+            ins = program[pc]
+            branch = int(ins[0] == "DEC" and regs[ins[1]] == 0)
+            dest = machine_step(ins, regs)
+            if dest is not None:
+                history = counts[dest] * history + numbers[pc, branch]
+            pc = dest
         # 各Rが読む候補を両方含める。z>=3なら減算先行でもJ3より大きい。
         key = (min(z[0], 3), min(z[1], 3), deck[pos], deck[(pos+1)%size],
                deck[(pos+2)%size], deck[(pos+p+2)%size])
@@ -236,7 +258,7 @@ def run_case(net, tape, program, run):
         if wheel.halted or status == "HALT":
             if (not wheel.halted or status != "HALT" or pc is not None or
                     wheel.pos != (pos+offset)%size or wheel.regs != z or
-                    regs != decode(z) or regs != run["output"]):
+                    z != [2*(expected_n+1), 2] or regs != run["output"]):
                 raise ValueError(f"停止結果の不一致 {regs}, {z}")
             return cycle+1
     raise ValueError("上限までに停止を確認できない")
