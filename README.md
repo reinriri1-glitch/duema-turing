@@ -38,10 +38,3 @@ py verify_design.py designs/evolved_rows.json
 ## 先行研究
 
 - A. Churchill, S. Biderman, A. Herrick, *"Magic: The Gathering is Turing Complete"*, arXiv:1904.09828 (2019).
-
----
-
-## 公開リポジトリ作成時の確認メモ（公開時に本節を削除）
-
-- 公式カードテキストを転記した作業用メモ（`公式テキスト-*.md` 等）や検討途中のログ・下書き・試行スクリプトは公開リポジトリに含めず、カードテキストはすべて公式カード詳細ページ（`dm.takaratomy.co.jp`）へのリンクで参照する形に保つ。
-- 公開リポジトリには上記の証明文書4本（および必要に応じた基礎設計文書）と検証に必要な Python スクリプト・設計 JSON・テストのみを収録する。
