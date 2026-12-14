@@ -222,6 +222,10 @@ if __name__ == "__main__":
     print("マナ", z.mana, "墓地", z.grave, "場", +z.field)
 
 def opponent():
+    return opponent_zones()["start"]
+
+
+def opponent_zones():
     # B 後攻28ターンまで。7種の能力なしを各4枚、略号は下記。
     spare = Counter({name: 4 for name in "WLabcde"})
     shields = cards("BI B B")
@@ -254,4 +258,5 @@ def opponent():
     hand.clear()
     assert start == grave+deck+field
     assert field == cards("J giran") and deck == cards("Assembler Assembler")
-    return start
+    return dict(start=start, field=field, deck=deck, hand=hand, grave=grave,
+                mana=mana, shields=shields)
