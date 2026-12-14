@@ -36,7 +36,7 @@ class RepeatedBoard(ReadingBoard):
         super().attack_triggers(name, target, card)
 
 
-def make_board(p, *, evolved=False):
+def make_board(p, *, evolved=False, board_type=RepeatedBoard):
     spec = load_design(Path(__file__).parent / "designs/kirame_board.json")
     if evolved:
         # 進化でダイナモ種族を消す派生盤面。能力付与そのものは別に検査。
@@ -69,7 +69,7 @@ def make_board(p, *, evolved=False):
             roles[r]["races"] = ["メタリカ"]
             if r.endswith("1"):
                 roles[r]["races"] += ["セイント・ヘッド", "ドリームメイト"]
-    base = RepeatedBoard(spec["roles"], spec["effects"], shields=spec["shields"],
+    base = board_type(spec["roles"], spec["effects"], shields=spec["shields"],
                          must_attack_creature=spec["must_attack_creature"])
     base.connect_repeat(spec, p)
     return base, spec

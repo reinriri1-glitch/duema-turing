@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "このリポジトリを引用するときは、次の情報を使ってください。"
+title: "Duel Masters is Turing Complete Within a Single Turn"
+abstract: "デュエル・マスターズが1ターンの攻撃ステップ内の強制処理だけでチューリング完全になることの構成・証明と、有限範囲の反例探索・収支検証コード。"
+type: software
+authors:
+  - alias: "蘭刺りり"
+repository-code: "https://github.com/reinriri1-glitch/duema-turing"
+keywords:
+  - "Duel Masters"
+  - "Turing completeness"
+  - "Minsky machine"
+  - "trading card game"

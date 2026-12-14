@@ -31,3 +31,13 @@ def machine_step(ins, regs):
     if op == "HALT":
         return None
     raise ValueError(f"未知の命令: {op}")
+
+
+def minsky(program, values, limit):
+    regs = list(values)
+    pc = 0
+    for _ in range(limit):
+        pc = machine_step(program[pc], regs)
+        if pc is None:
+            return tuple(regs), True
+    return tuple(regs), False
