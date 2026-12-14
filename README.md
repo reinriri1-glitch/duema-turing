@@ -39,3 +39,7 @@ py verify_design.py designs/evolved_rows.json
 ## 先行研究
 
 - A. Churchill, S. Biderman, A. Herrick, *"Magic: The Gathering is Turing Complete"*, arXiv:1904.09828 (2019).
+
+## ライセンス
+
+文章は [CC BY 4.0](LICENSE-docs.md)、プログラムは [MIT](LICENSE) です。カード名・カードの文章・総合ルールの権利はそれぞれの権利者に帰属します。
