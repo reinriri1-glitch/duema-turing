@@ -4,9 +4,7 @@ title: "Duel Masters is Turing Complete Within a Single Turn"
 abstract: "デュエル・マスターズが1ターンの攻撃ステップ内の強制処理だけでチューリング完全になることの構成・証明と、有限範囲の反例探索・収支検証コード。"
 type: software
 version: "1.0.0"
-license:
-  - MIT
-  - CC-BY-4.0
+license: CC0-1.0
 authors:
   - alias: "蘭刺りり"
 repository-code: "https://github.com/reinriri1-glitch/duema-turing"
