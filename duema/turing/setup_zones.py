@@ -211,7 +211,7 @@ class Zones:
 
 if __name__ == "__main__":
     from row_tape import arithmetic, compile_rows
-    from jump_sim3 import EX1_PROG
+    from minsky_machine import EX1_PROG
     net = arithmetic(EX1_PROG)
     t = compile_rows(net)
     i = t.index(t.waiting[net.start])

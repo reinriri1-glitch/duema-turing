@@ -102,7 +102,7 @@ def prepare(word, seed=0):
 
 if __name__ == "__main__":
     from row_tape import arithmetic, compile_rows
-    from jump_sim3 import EX1_PROG
+    from minsky_machine import EX1_PROG
     net = arithmetic(EX1_PROG)
     tape = compile_rows(net)
     pos = tape.index(tape.waiting[net.start])

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from check_row_board import check_local, make_board
 from evolve_setup import SOURCES, adjust, assemble
-from jump_sim3 import EX1_PROG
+from minsky_machine import EX1_PROG
 from row_tape import arithmetic, compile_rows
 from setup_zones import Zones, cards, opponent
 

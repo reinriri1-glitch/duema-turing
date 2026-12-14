@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from math import gcd
 
-from board_compiler import validate
+from minsky_machine import validate
 
 
 @dataclass(frozen=True)

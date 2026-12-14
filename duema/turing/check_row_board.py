@@ -3,10 +3,12 @@ import copy
 from itertools import product
 from pathlib import Path
 
-import verify_design as v
+from board_spec import load_design
+from board_state import boundary_diff
+from reading_board import ReadingBoard
 
 
-class RepeatedBoard(v.ReadingBoard):
+class RepeatedBoard(ReadingBoard):
     def power(self, r):
         value = super().power(r)
         if r["name"] in ("A_wappam", "B_test", "Moon0", "Moon1"):
@@ -35,7 +37,7 @@ class RepeatedBoard(v.ReadingBoard):
 
 
 def make_board(p, *, evolved=False):
-    spec = v.load_design(Path(__file__).parent / "designs/kirame_board.json")
+    spec = load_design(Path(__file__).parent / "designs/kirame_board.json")
     if evolved:
         # 進化でダイナモ種族を消す派生盤面。能力付与そのものは別に検査。
         roles = {r["name"]: r for r in spec["roles"]}
@@ -95,7 +97,7 @@ def check_local(p, *, evolved=False):
             outcome, _ = board.play_cycle()
             if halt:
                 ref.roles["K_halt"].update(tapped=True, mods=12000)
-            diff = v.boundary_diff(board, ref, spec["program"]["registers"], values, {})
+            diff = boundary_diff(board, ref, spec["program"]["registers"], values, {})
             if (diff or outcome != ("HALT" if halt else "ok")
                     or board.reads != (p+1 if halt else pos)
                     or board.attack_pairs() != ([] if halt else [["K_halt", "B_test"]])):
@@ -111,7 +113,7 @@ def read_at(board, wanted):
 
 
 if __name__ == "__main__":
-    from jump_sim3 import EX1_PROG
+    from minsky_machine import EX1_PROG
     from row_tape import arithmetic, compile_rows, Wheel
     net = arithmetic(EX1_PROG)
     tape = compile_rows(net)

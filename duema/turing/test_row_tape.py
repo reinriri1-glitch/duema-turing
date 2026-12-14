@@ -3,7 +3,7 @@ from itertools import product
 from random import Random
 
 from check_row_board import check_local
-from jump_sim3 import EX1_PROG
+from minsky_machine import EX1_PROG
 from row_tape import Network, Wheel, arithmetic, compile_rows
 
 

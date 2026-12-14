@@ -2,13 +2,13 @@
 from collections import Counter
 from copy import deepcopy
 
-from board_compiler import validate
+import setup_zones
+from board_state import boundary_diff, result
 from check_row_board import check_local, make_board
 from evolve_setup import enemy
+from minsky_machine import machine_step, validate
 from row_tape import Wheel, arithmetic, compile_rows
-import setup_zones
 from setup_zones import Zones
-from verify_design import machine_step, result, boundary_diff
 
 
 def validate_rows(spec):
